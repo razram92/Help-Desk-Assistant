@@ -1,5 +1,6 @@
 package com.substring.helpdesk.controller;
 
+import com.substring.helpdesk.dto.EmailRequest;
 import com.substring.helpdesk.service.AIService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
@@ -22,6 +23,12 @@ public class AiController {
     @PostMapping(value = "/stream")
     public Flux<String> streamResponse(@RequestBody  String query, @RequestHeader("ConversationId") String conversationId){
         return this.service.streamResponseFromAssistant(query,conversationId) ;
+    }
+
+    @PostMapping("/send-email")
+    public ResponseEntity<String> sendEmail(@RequestBody EmailRequest request) {
+        // email sending logic
+        return ResponseEntity.ok("Email sent successfully");
     }
 
 }

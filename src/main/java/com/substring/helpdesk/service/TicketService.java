@@ -16,13 +16,17 @@ public class TicketService {
 
 
     private final TicketRepository ticketRepository;
+    private final EmailService emailService;
 
     //create ticket
 
     @Transactional
     public Ticket createTicket(Ticket ticket) {
         ticket.setId(null);
-        return ticketRepository.save(ticket);
+        Ticket Saved = ticketRepository.save(ticket);
+        emailService.sendTicketConfirmation(Saved);
+        emailService.sendSupportTeamNotification(Saved);
+        return Saved;
     }
 
     //update ticket
