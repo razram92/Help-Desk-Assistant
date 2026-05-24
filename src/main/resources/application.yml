@@ -32,7 +32,7 @@ spring:
     host: smtp.gmail.com
     port: 587
     username: razram92@gmail.com
-    password: wmmqkcidxcxdihqu   # remove spaces
+    password:  ${MAIL_PASSWORD}  # remove spaces
 
     properties:
       mail:
